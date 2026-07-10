@@ -4,17 +4,10 @@ import cors from "cors";
 import path from "path";
 import dbconfig from "./src/config/dbconfig.ts";
 import indexRoutes from "./src/routes/index.ts";
-// import timeout from "connect-timeout";
 import swaggerDocument from "./src/documentation/swagger.ts";
 import errorHandler from "./src/middlewares/errorHandler.ts";
 
 const app = express();
-
-// app.use(timeout("10s"));
-
-// app.use((req, res, next) => {
-//   if (!req.timedout) next();
-// });
 
 const assetsPath = path.resolve(process.cwd(), "src/assets");
 
