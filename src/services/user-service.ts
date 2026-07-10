@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import type { FilterQuery, UpdateQuery } from "mongoose";
 import userRepository from "../repositories/user-repository.ts";
 import type { UserRecord } from "../types/domain.ts";
