@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import type { UserRecord } from "../types/domain.ts";
+import type { UserRecord } from "../types/user.ts";
 
 const { Schema } = mongoose;
 

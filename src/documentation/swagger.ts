@@ -7,7 +7,7 @@ const swaggerDocument = {
   },
   servers: [
     {
-      url: "http://localhost:4000",
+      url: "https://financial-management-system-beta.vercel.app",
       description: "Local development",
     },
   ],
@@ -47,7 +47,11 @@ const swaggerDocument = {
         required: ["username", "email"],
         properties: {
           username: { type: "string", example: "gunawan" },
-          email: { type: "string", format: "email", example: "gunawan@example.com" },
+          email: {
+            type: "string",
+            format: "email",
+            example: "gunawan@example.com",
+          },
           password: { type: "string", example: "password123" },
           role: { type: "number", example: 2 },
         },
@@ -56,7 +60,11 @@ const swaggerDocument = {
         type: "object",
         required: ["email", "password"],
         properties: {
-          email: { type: "string", format: "email", example: "gunawan@example.com" },
+          email: {
+            type: "string",
+            format: "email",
+            example: "gunawan@example.com",
+          },
           password: { type: "string", example: "password123" },
         },
       },
@@ -65,7 +73,10 @@ const swaggerDocument = {
         required: ["name"],
         properties: {
           name: { type: "string", example: "Minuman" },
-          description: { type: "string", example: "Kategori untuk menu minuman" },
+          description: {
+            type: "string",
+            example: "Kategori untuk menu minuman",
+          },
         },
       },
       TransactionInput: {
@@ -75,7 +86,7 @@ const swaggerDocument = {
           name: { type: "string", example: "Transaksi 1" },
           categoryId: { type: "string", example: "category-1" },
         },
-      }
+      },
     },
   },
   paths: {
@@ -340,7 +351,7 @@ const swaggerDocument = {
         ],
         responses: { 200: { description: "Transaksi berhasil dihapus" } },
       },
-    }
+    },
   },
 };
 

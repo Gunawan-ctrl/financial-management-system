@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import type { CategoryRecord } from "../types/domain.ts";
+import type { CategoryRecord } from "../types/category.ts";
 
 const { Schema } = mongoose;
 

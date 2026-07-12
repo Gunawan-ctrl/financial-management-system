@@ -1,6 +1,6 @@
 import type { FilterQuery, UpdateQuery } from "mongoose";
 import categoryRepository from "../repositories/category-repository.ts";
-import type { CategoryRecord } from "../types/domain.ts";
+import type { CategoryRecord } from "../types/category.ts";
 
 const create = async (data: CategoryRecord): Promise<CategoryRecord> => {
   if (!data.name) {

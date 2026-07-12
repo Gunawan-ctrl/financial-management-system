@@ -1,5 +1,5 @@
 import transactionRepository from "../repositories/transaction-repository.ts";
-import type { TransactionRecord } from "../types/domain.ts";
+import type { TransactionRecord } from "../types/transaction.ts";
 
 const create = async (data: TransactionRecord): Promise<TransactionRecord> => {
   if (!data.name) {

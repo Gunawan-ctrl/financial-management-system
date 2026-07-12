@@ -2,7 +2,8 @@ import type { Request, Response, NextFunction } from "express";
 import { v4 as uuidv4 } from "uuid";
 import requestResponse from "../utils/response.ts";
 import categoryService from "../services/category-service.ts";
-import type { CategoryRecord, IdParams } from "../types/domain.ts";
+import type { CategoryRecord } from "../types/category.ts";
+import type { IdParams } from "../types/common.ts";
 
 type CategoryBody = Partial<CategoryRecord>;
 

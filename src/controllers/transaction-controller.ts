@@ -2,7 +2,8 @@ import type { Request, Response, NextFunction } from "express";
 import { v4 as uuidv4 } from "uuid";
 import requestResponse from "../utils/response.ts";
 import transactionService from "../services/transaction-service.ts";
-import type { TransactionRecord, IdParams } from "../types/domain.ts";
+import type { TransactionRecord } from "../types/transaction.ts";
+import type { IdParams } from "../types/common.ts";
 
 type TransactionBody = Partial<TransactionRecord>;
 

@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import type { FilterQuery, UpdateQuery } from "mongoose";
 import userRepository from "../repositories/user-repository.ts";
-import type { UserRecord } from "../types/domain.ts";
+import type { UserRecord } from "../types/user.ts";
 
 // Create a new user
 const create = async (data: UserRecord): Promise<UserRecord> => {

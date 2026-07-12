@@ -187,7 +187,7 @@ financial-management-system-server/
 
 ### Base URL
 ```
-http://localhost:4000
+https://financial-management-system-beta.vercel.app
 ```
 
 ### User Endpoints
@@ -234,7 +234,7 @@ Authorization: Bearer <token>
 Dokumentasi API lengkap tersedia di Swagger UI:
 
 ```
-http://localhost:4000/api-docs
+https://financial-management-system-beta.vercel.app/api-docs
 ```
 
 ### Contoh Request
@@ -242,7 +242,7 @@ http://localhost:4000/api-docs
 #### Register User
 
 ```bash
-curl -X POST http://localhost:4000/api/v1/user/register \
+curl -X POST https://financial-management-system-beta.vercel.app/api/v1/user/register \
   -H "Content-Type: application/json" \
   -d '{
     "username": "john_doe",
@@ -255,7 +255,7 @@ curl -X POST http://localhost:4000/api/v1/user/register \
 #### Login User
 
 ```bash
-curl -X POST http://localhost:4000/api/v1/user/login \
+curl -X POST https://financial-management-system-beta.vercel.app/api/v1/user/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "john@example.com",
@@ -268,14 +268,14 @@ Response login akan mengembalikan token JWT pada `data.token`.
 #### Akses Endpoint yang Dilindungi
 
 ```bash
-curl -X GET http://localhost:4000/api/v1/category \
+curl -X GET https://financial-management-system-beta.vercel.app/api/v1/category \
   -H "Authorization: Bearer <token>"
 ```
 
 #### Buat Kategori
 
 ```bash
-curl -X POST http://localhost:4000/api/v1/category \
+curl -X POST https://financial-management-system-beta.vercel.app/api/v1/category \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Minuman",

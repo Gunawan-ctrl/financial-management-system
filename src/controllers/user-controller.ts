@@ -5,7 +5,8 @@ import { v4 as uuidv4 } from "uuid";
 import userModel from "../models/user-model.ts";
 import userService from "../services/user-service.ts";
 import requestResponse from "../utils/response.ts";
-import type { IdParams, UserRecord } from "../types/domain.ts";
+import type { UserRecord } from "../types/user.ts";
+import type { IdParams } from "../types/common.ts";
 
 type UserBody = Partial<UserRecord>;
 
