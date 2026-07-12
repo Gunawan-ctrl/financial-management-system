@@ -8,20 +8,73 @@ const create = async (data: TransactionRecord): Promise<TransactionRecord> => {
 };
 
 const getAll = async (): Promise<TransactionRecord[]> => {
-  const transactions = await transactionModel.find({}, { _id: 0, __v: 0 }).lean().exec();
-  const categories = await categoryRepository.getAll();
-
-  return transactions.map((transaction) => {
-    const category = categories.find((cat) => cat.id === transaction.categoryId);
-    return {
-      ...transaction,
-      category,
-    };
-  });
+  return await transactionModel.aggregate([
+    {
+      $lookup: {
+        from: "categories",
+        localField: "categoryId",
+        foreignField: "id",
+        as: "category",
+      },
+    },
+    {
+      $unwind: {
+        path: "$category",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+    {
+      $project: {
+        // untuk transaction, kita ingin menghilangkan field _id, __v, createdAt, updatedAt
+        _id: 0,
+        __v: 0,
+        createdAt: 0,
+        updatedAt: 0,
+        // untuk category, kita ingin menghilangkan field _id, __v, createdAt, updatedAt
+        "category._id": 0,
+        "category.__v": 0,
+        "category.createdAt": 0,
+        "category.updatedAt": 0,
+      },
+    },
+  ])
 };
 
 const getById = async (id: FilterQuery<TransactionRecord>): Promise<TransactionRecord | null> => {
-  return await transactionModel.findOne(id, { _id: 0, __v: 0 }).lean().exec();
+  const data = await transactionModel.aggregate([
+    {
+      $match: id,
+    },
+    {
+      $lookup: {
+        from: "categories",
+        localField: "categoryId",
+        foreignField: "id",
+        as: "category",
+      },
+    },
+    {
+      $unwind: {
+        path: "$category",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+    {
+      $project: {
+        // untuk transaction, kita ingin menghilangkan field _id, __v, createdAt, updatedAt
+        _id: 0,
+        __v: 0,
+        createdAt: 0,
+        updatedAt: 0,
+        // untuk category, kita ingin menghilangkan field _id, __v, createdAt, updatedAt
+        "category._id": 0,
+        "category.__v": 0,
+        "category.createdAt": 0,
+        "category.updatedAt": 0,
+      },
+    },
+  ]);
+  return data[0] || null;
 };
 
 const updateOne = async (id: FilterQuery<TransactionRecord>, body: UpdateQuery<TransactionRecord>) => {
