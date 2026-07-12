@@ -1,5 +1,6 @@
 import type { FilterQuery, UpdateQuery } from "mongoose";
 import transactionModel from "../models/transaction-model.ts";
+import categoryRepository from "./category-repository.ts";
 import type { TransactionRecord } from "../types/domain.ts";
 
 const create = async (data: TransactionRecord): Promise<TransactionRecord> => {
@@ -7,7 +8,16 @@ const create = async (data: TransactionRecord): Promise<TransactionRecord> => {
 };
 
 const getAll = async (): Promise<TransactionRecord[]> => {
-  return await transactionModel.find({}, { _id: 0, __v: 0 }).lean().exec();
+  const transactions = await transactionModel.find({}, { _id: 0, __v: 0 }).lean().exec();
+  const categories = await categoryRepository.getAll();
+
+  return transactions.map((transaction) => {
+    const category = categories.find((cat) => cat.id === transaction.categoryId);
+    return {
+      ...transaction,
+      category,
+    };
+  });
 };
 
 const getById = async (id: FilterQuery<TransactionRecord>): Promise<TransactionRecord | null> => {

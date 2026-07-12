@@ -13,6 +13,10 @@ const transactionSchema = new Schema<TransactionRecord>(
       required: true,
       unique: true,
     },
+    categoryId: {
+      type: String,
+      required: true,
+    },
   },
   { timestamps: true }
 );

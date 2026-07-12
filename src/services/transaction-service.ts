@@ -9,6 +9,9 @@ const create = async (data: TransactionRecord): Promise<TransactionRecord> => {
   if (validateUniqueName) {
     throw { status: 400, message: "Nama transaksi sudah ada" };
   }
+  if (!data.categoryId) {
+    throw { status: 400, message: "ID kategori wajib diisi" };
+  }
 
   return await transactionRepository.create(data);
 }

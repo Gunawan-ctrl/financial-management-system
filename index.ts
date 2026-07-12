@@ -21,7 +21,7 @@ app.use("/assets", express.static(assetsPath));
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.ALLOW_ORIGIN,
   }),
 );
 app.use(express.json({ limit: "20mb" }));

@@ -70,9 +70,10 @@ const swaggerDocument = {
       },
       TransactionInput: {
         type: "object",
-        required: ["name"],
+        required: ["name", "categoryId"],
         properties: {
           name: { type: "string", example: "Transaksi 1" },
+          categoryId: { type: "string", example: "category-1" },
         },
       }
     },

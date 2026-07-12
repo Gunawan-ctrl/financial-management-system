@@ -19,6 +19,7 @@ export interface CategoryRecord {
 export interface TransactionRecord {
   id?: string;
   name: string;
+  categoryId: string;
 }
 
 export interface RequestResponse<T = unknown> {
