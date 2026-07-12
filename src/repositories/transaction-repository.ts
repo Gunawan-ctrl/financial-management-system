@@ -1,6 +1,5 @@
 import type { FilterQuery, UpdateQuery } from "mongoose";
 import transactionModel from "../models/transaction-model.ts";
-import categoryRepository from "./category-repository.ts";
 import type { TransactionRecord } from "../types/domain.ts";
 
 const create = async (data: TransactionRecord): Promise<TransactionRecord> => {
