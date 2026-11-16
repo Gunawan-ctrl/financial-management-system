@@ -6,6 +6,12 @@ const create = async (data: CategoryRecord): Promise<CategoryRecord> => {
   if (!data.name) {
     throw { status: 400, message: "Nama kategori wajib diisi" };
   }
+  if (!data.type) {
+    throw { status: 400, message: "Tipe kategori wajib diisi" };
+  }
+  if (data.type !== "income" && data.type !== "expense") {
+    throw { status: 400, message: "Tipe kategori harus income atau expense" };
+  }
   const validateUniqueName = await categoryRepository.getById({ name: data.name });
   if (validateUniqueName) {
     throw { status: 400, message: "Nama kategori sudah ada" };
@@ -26,6 +32,10 @@ const getById = async (id: FilterQuery<CategoryRecord>): Promise<CategoryRecord 
 };
 
 const updateOne = async (id: FilterQuery<CategoryRecord>, body: UpdateQuery<CategoryRecord>) => {
+  const updatedType = body.type ?? body.$set?.type;
+  if (updatedType !== undefined && updatedType !== "income" && updatedType !== "expense") {
+    throw { status: 400, message: "Tipe kategori harus income atau expense" };
+  }
   const data = await categoryRepository.updateOne(id, body);
   if (data.matchedCount === 0) {
     throw { status: 404, message: "Kategori tidak ditemukan" };

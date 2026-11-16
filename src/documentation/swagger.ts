@@ -1,3 +1,5 @@
+const isProduction = process.env.NODE_ENV === "production";
+
 const swaggerDocument = {
   openapi: "3.0.3",
   info: {
@@ -6,10 +8,15 @@ const swaggerDocument = {
     description: "Dokumentasi API untuk backend Financial Management System.",
   },
   servers: [
-    {
-      url: "https://financial-management-system-beta.vercel.app",
-      description: "Local development",
-    },
+    isProduction
+      ? {
+          url: "https://financial-management-system-beta.vercel.app",
+          description: "Production server",
+        }
+      : {
+          url: `http://localhost:${process.env.PORT || 5000}`,
+          description: "Local development",
+        },
   ],
   tags: [
     { name: "User", description: "Autentikasi dan manajemen user" },
@@ -70,12 +77,21 @@ const swaggerDocument = {
       },
       CategoryInput: {
         type: "object",
-        required: ["name"],
+        required: ["name", "type"],
         properties: {
+          type: {
+            type: "string",
+            enum: ["income", "expense"],
+            example: "expense",
+          },
           name: { type: "string", example: "Minuman" },
           description: {
             type: "string",
             example: "Kategori untuk menu minuman",
+          },
+          amount: {
+            type: "number",
+            example: 10000,
           },
         },
       },

@@ -15,7 +15,7 @@ const getById = async (id: FilterQuery<CategoryRecord>): Promise<CategoryRecord 
 };
 
 const updateOne = async (id: FilterQuery<CategoryRecord>, body: UpdateQuery<CategoryRecord>) => {
-  return await categoryModel.updateOne(id, body, { new: true }).exec();
+  return await categoryModel.updateOne(id, body, { new: true, runValidators: true }).exec();
 };
 
 const deleteOne = async (id: FilterQuery<CategoryRecord>) => {

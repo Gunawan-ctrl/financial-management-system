@@ -8,6 +8,10 @@ const CategorySchema = new Schema<CategoryRecord>(
     id: {
       type: String,
     },
+    type: {
+      type: String,
+      required: true,
+    },
     name: {
       type: String,
       required: true,
@@ -15,6 +19,9 @@ const CategorySchema = new Schema<CategoryRecord>(
     },
     description: {
       type: String,
+    },
+    amount: {
+      type: Number,
     },
   },
   { timestamps: true }
