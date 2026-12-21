@@ -8,3 +8,6 @@ export interface CategoryRecord {
   createdAt?: Date;
   updatedAt?: Date;
 }
+export interface CategoryFilter {
+  type: string;
+}

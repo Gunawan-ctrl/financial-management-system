@@ -1,6 +1,6 @@
 import type { FilterQuery, UpdateQuery } from "mongoose";
 import categoryRepository from "../repositories/category-repository.ts";
-import type { CategoryRecord } from "../types/category.ts";
+import type { CategoryRecord, CategoryFilter } from "../types/category.ts";
 
 const create = async (data: CategoryRecord): Promise<CategoryRecord> => {
   if (!data.name) {
@@ -19,8 +19,13 @@ const create = async (data: CategoryRecord): Promise<CategoryRecord> => {
   return await categoryRepository.create(data);
 };
 
-const getAll = async (): Promise<CategoryRecord[]> => {
-  const data = await categoryRepository.getAll();
+const getAll = async (req: CategoryFilter): Promise<CategoryRecord[]> => {
+  const type = req.type;
+  if (!type) {
+    throw { status: 400, message: "Tipe kategori wajib diisi" };
+  }
+  const data = await categoryRepository.getAll({ type });
+  
   if (!data.length) {
     throw { status: 404, message: "Tidak ada kategori yang ditemukan" };
   }

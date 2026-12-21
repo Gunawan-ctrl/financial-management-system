@@ -6,8 +6,8 @@ const create = async (data: CategoryRecord): Promise<CategoryRecord> => {
   return await categoryModel.create(data);
 };
 
-const getAll = async (): Promise<CategoryRecord[]> => {
-  return await categoryModel.find({}, { _id: 0, __v: 0 }).lean().exec();
+const getAll = async (filter: FilterQuery<CategoryRecord>): Promise<CategoryRecord[]> => {
+  return await categoryModel.find(filter, { _id: 0, __v: 0 }).lean().exec();
 };
 
 const getById = async (id: FilterQuery<CategoryRecord>): Promise<CategoryRecord | null> => {

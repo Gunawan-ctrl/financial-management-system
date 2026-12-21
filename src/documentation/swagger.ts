@@ -213,6 +213,14 @@ const swaggerDocument = {
         tags: ["Category"],
         summary: "Ambil semua kategori",
         security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "type",
+            in: "query",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
         responses: {
           200: { description: "Daftar kategori" },
         },

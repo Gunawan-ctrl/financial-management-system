@@ -19,7 +19,8 @@ const create = async (req: Request<unknown, unknown, CategoryBody>, res: Respons
 
 const getAll = async (_req: Request, res: Response, next: NextFunction) => {
   try {
-    const data = await categoryService.getAll();
+    const type = _req.query.type as string;
+    const data = await categoryService.getAll({ type });
     res.json(requestResponse.successWithData(data));
   } catch (error) {
     next(error);
