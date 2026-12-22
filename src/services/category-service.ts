@@ -37,9 +37,13 @@ const getById = async (id: FilterQuery<CategoryRecord>): Promise<CategoryRecord 
 };
 
 const updateOne = async (id: FilterQuery<CategoryRecord>, body: UpdateQuery<CategoryRecord>) => {
-  const updatedType = body.type ?? body.$set?.type;
-  if (updatedType !== undefined && updatedType !== "income" && updatedType !== "expense") {
-    throw { status: 400, message: "Tipe kategori harus income atau expense" };
+  const { type: updatedType, name: updatedName } = body;
+  if (!updatedType) {
+    throw { status: 400, message: "Tipe kategori harus diisi" };
+  }
+  const duplicateName = await categoryRepository.getById({ name: updatedName });
+  if (duplicateName) {
+    throw { status: 400, message: "Nama kategori sudah ada" };
   }
   const data = await categoryRepository.updateOne(id, body);
   if (data.matchedCount === 0) {

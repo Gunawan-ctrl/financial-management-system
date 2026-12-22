@@ -95,6 +95,26 @@ const swaggerDocument = {
           },
         },
       },
+      AccountInput: {
+        type: "object",
+        required: ["name", "type"],
+        properties: {
+          type: {
+            type: "string",
+            enum: ["income", "expense"],
+            example: "expense",
+          },
+          name: { type: "string", example: "Kas" },
+          description: {
+            type: "string",
+            example: "Akun kas",
+          },
+          amount: {
+            type: "number",
+            example: 10000,
+          },
+        },
+      },
       TransactionInput: {
         type: "object",
         required: ["name", "categoryId"],
@@ -294,6 +314,86 @@ const swaggerDocument = {
           },
         ],
         responses: { 200: { description: "Kategori berhasil dihapus" } },
+      },
+    },
+    "/api/v1/account": {
+      get: {
+        tags: ["Account"],
+        summary: "Ambil semua akun",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          200: { description: "Daftar akun" },
+        },
+      },
+      post: {
+        tags: ["Account"],
+        summary: "Buat akun baru",
+        security: [{ bearerAuth: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: { $ref: "#/components/schemas/AccountInput" },
+            },
+          },
+        },
+        responses: {
+          201: { description: "Akun berhasil dibuat" },
+        },
+      },
+    },
+    "/api/v1/account/{id}": {
+      get: {
+        tags: ["Account"],
+        summary: "Ambil akun berdasarkan id",
+        security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+        responses: {
+          200: { description: "Data akun" },
+        },
+      },
+      put: {
+        tags: ["Account"],
+        summary: "Update akun",
+        security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: { $ref: "#/components/schemas/AccountInput" },
+            },
+          },
+        },
+        responses: { 200: { description: "Akun berhasil diupdate" } },
+      },
+      delete: {
+        tags: ["Account"],
+        summary: "Hapus akun",
+        security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+        responses: { 200: { description: "Akun berhasil dihapus" } },
       },
     },
     "/api/v1/transaction": {

@@ -38,8 +38,8 @@ const getById = async (req: Request<IdParams>, res: Response, next: NextFunction
 
 const updateOne = async (req: Request<IdParams, unknown, CategoryBody>, res: Response, next: NextFunction) => {
   try {
-    const data = await categoryService.updateOne({ id: req.params.id }, req.body);
-    res.json(requestResponse.successWithData(data));
+    await categoryService.updateOne({ id: req.params.id }, req.body);
+    res.json(requestResponse.success("Data berhasil diperbarui"));
   } catch (error) {
     next(error);
   }
