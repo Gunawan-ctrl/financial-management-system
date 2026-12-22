@@ -1,5 +1,13 @@
 const isProduction = process.env.NODE_ENV === "production";
 
+const bearerSecurity = [{ bearerAuth: [] }];
+const idParameter = {
+  name: "id",
+  in: "path",
+  required: true,
+  schema: { type: "string" },
+};
+
 const swaggerDocument = {
   openapi: "3.0.3",
   info: {
@@ -172,7 +180,7 @@ const swaggerDocument = {
       get: {
         tags: ["User"],
         summary: "Ambil semua user",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         responses: {
           200: { description: "Daftar user" },
         },
@@ -182,15 +190,8 @@ const swaggerDocument = {
       get: {
         tags: ["User"],
         summary: "Ambil user berdasarkan id",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: {
           200: { description: "Data user" },
         },
@@ -198,15 +199,8 @@ const swaggerDocument = {
       put: {
         tags: ["User"],
         summary: "Update user",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         requestBody: {
           required: true,
           content: {
@@ -222,15 +216,8 @@ const swaggerDocument = {
       delete: {
         tags: ["User"],
         summary: "Hapus user",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: {
           200: { description: "User berhasil dihapus" },
         },
@@ -240,7 +227,7 @@ const swaggerDocument = {
       get: {
         tags: ["Category"],
         summary: "Ambil semua kategori",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         parameters: [
           {
             name: "type",
@@ -256,7 +243,7 @@ const swaggerDocument = {
       post: {
         tags: ["Category"],
         summary: "Buat kategori baru",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         requestBody: {
           required: true,
           content: {
@@ -274,15 +261,8 @@ const swaggerDocument = {
       get: {
         tags: ["Category"],
         summary: "Ambil kategori berdasarkan id",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: {
           200: { description: "Data kategori" },
         },
@@ -290,15 +270,8 @@ const swaggerDocument = {
       put: {
         tags: ["Category"],
         summary: "Update kategori",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         requestBody: {
           required: true,
           content: {
@@ -312,15 +285,8 @@ const swaggerDocument = {
       delete: {
         tags: ["Category"],
         summary: "Hapus kategori",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: { 200: { description: "Kategori berhasil dihapus" } },
       },
     },
@@ -328,7 +294,7 @@ const swaggerDocument = {
       get: {
         tags: ["Account"],
         summary: "Ambil semua akun",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         responses: {
           200: { description: "Daftar akun" },
         },
@@ -336,7 +302,7 @@ const swaggerDocument = {
       post: {
         tags: ["Account"],
         summary: "Buat akun baru",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         requestBody: {
           required: true,
           content: {
@@ -354,15 +320,8 @@ const swaggerDocument = {
       get: {
         tags: ["Account"],
         summary: "Ambil akun berdasarkan id",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: {
           200: { description: "Data akun" },
         },
@@ -370,15 +329,8 @@ const swaggerDocument = {
       put: {
         tags: ["Account"],
         summary: "Update akun",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         requestBody: {
           required: true,
           content: {
@@ -392,15 +344,8 @@ const swaggerDocument = {
       delete: {
         tags: ["Account"],
         summary: "Hapus akun",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: { 200: { description: "Akun berhasil dihapus" } },
       },
     },
@@ -408,7 +353,7 @@ const swaggerDocument = {
       get: {
         tags: ["Transaction"],
         summary: "Ambil semua transaksi",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         responses: {
           200: { description: "Daftar transaksi" },
         },
@@ -416,7 +361,7 @@ const swaggerDocument = {
       post: {
         tags: ["Transaction"],
         summary: "Buat transaksi baru",
-        security: [{ bearerAuth: [] }],
+        security: bearerSecurity,
         requestBody: {
           required: true,
           content: {
@@ -434,15 +379,8 @@ const swaggerDocument = {
       get: {
         tags: ["Transaction"],
         summary: "Ambil transaksi berdasarkan id",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: {
           200: { description: "Data transaksi" },
         },
@@ -450,15 +388,8 @@ const swaggerDocument = {
       put: {
         tags: ["Transaction"],
         summary: "Update transaksi",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         requestBody: {
           required: true,
           content: {
@@ -472,15 +403,8 @@ const swaggerDocument = {
       delete: {
         tags: ["Transaction"],
         summary: "Hapus transaksi",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-          },
-        ],
+        security: bearerSecurity,
+        parameters: [idParameter],
         responses: { 200: { description: "Transaksi berhasil dihapus" } },
       },
     },
