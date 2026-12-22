@@ -7,6 +7,7 @@ const AccountSchema = new Schema<AccountRecord>(
   {
     id: {
       type: String,
+      unique: true,
     },
     type: {
       type: String,

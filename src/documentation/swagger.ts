@@ -84,7 +84,10 @@ const swaggerDocument = {
             enum: ["income", "expense"],
             example: "expense",
           },
-          name: { type: "string", example: "Minuman" },
+          name: {
+            type: "string",
+            example: "Minuman"
+          },
           description: {
             type: "string",
             example: "Kategori untuk menu minuman",
@@ -120,7 +123,12 @@ const swaggerDocument = {
         required: ["name", "categoryId"],
         properties: {
           name: { type: "string", example: "Transaksi 1" },
+          accountId: { type: "string", example: "account-1" },
           categoryId: { type: "string", example: "category-1" },
+          type: { type: "string", enum: ["income", "expense", "transfer"], example: "expense" },
+          amount: { type: "number", example: 10000 },
+          note: { type: "string", example: "Catatan transaksi" },
+          description: { type: "string", example: "Deskripsi transaksi" },
         },
       },
     },
